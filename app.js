@@ -33,8 +33,13 @@ app.get("/api/hello", (req, res) => {
   res.json({ hello: name });
 });
 
+
 app.post("/api/echo", (req, res) => {
-  res.json({ youSent: req.body ?? null });
+  const info = req.body ?? null;
+
+  console.log("[received system info]", JSON.stringify(info, null, 2));
+
+  res.json({ ok: true, received: info });
 });
 
 // Proof that /data survives a redeploy: this number keeps going up when you
